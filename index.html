@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>코인 캐논 — 게이트를 통과해 기지를 부숴라</title>
+<meta name="description" content="하단 대포로 코인 유닛을 쏘아 배수 게이트를 통과시키고 상단 적 기지를 파괴하는 토이 스타일 HTML5 게임">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <canvas id="game" aria-label="코인 캐논 게임 화면"></canvas>
+
+  <header id="hud">
+    <div class="hud-chip" id="hudStage">스테이지 1</div>
+    <div class="hud-chip" id="hudTimer">⏱ 40초</div>
+    <div class="hud-chip" id="hudCoins">🪙 0</div>
+    <button type="button" class="hud-btn" id="pauseBtn" aria-label="일시정지" disabled>⏸</button>
+    <button type="button" class="hud-btn" id="muteBtn" aria-label="소리 끄기">🔊</button>
+  </header>
+
+  <div id="pausedBanner" class="hidden">⏸ 일시정지 중 — ▶ 버튼으로 재개</div>
+  <div id="dragHint">👆 좌우로 드래그해 대포를 옮기세요</div>
+
+  <!-- 메인 메뉴 -->
+  <section id="menuOverlay" class="overlay">
+    <div class="panel menu-panel">
+      <h1 class="game-title">🪙 코인 캐논 💣</h1>
+      <p class="game-subtitle">코인 유닛을 쏘아 <b>×2 · ×3 · +4 · +6</b> 게이트로 불리고,<br>
+      <b class="bad">-3</b> 게이트는 피해서 상단 적 기지를 부숴라!</p>
+
+      <div class="menu-coins-row">
+        <span>보유 코인</span>
+        <strong id="menuCoins">🪙 0</strong>
+      </div>
+
+      <h2 class="section-title">스테이지 선택</h2>
+      <div id="stageButtons"></div>
+      <p id="stageSubtitle" class="stage-subtitle"></p>
+      <button type="button" id="startBtn" class="primary-btn">▶ 스테이지 1 시작</button>
+
+      <h2 class="section-title">업그레이드</h2>
+      <div id="upgradeList"></div>
+
+      <p class="howto">
+        🎮 조작: 마우스/터치 좌우 드래그로 대포 이동 (자동 발사)<br>
+        ⌨️ 키보드: ← → 이동, 스페이스 일시정지<br>
+        게이트는 웨이브당 한 번만 적용됩니다. 좋은 쪽에 맞춰 쏘세요!
+      </p>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section id="resultOverlay" class="overlay hidden">
+    <div class="panel result-panel">
+      <h2 id="resultTitle">🎉 기지 파괴 성공!</h2>
+      <p id="resultText"></p>
+      <p id="rewardText" class="reward-text"></p>
+      <button type="button" id="doubleBtn" class="ad-btn hidden">📺 광고 보고 보상 2배</button>
+      <button type="button" id="continueBtn" class="ad-btn hidden">📺 광고 보고 이어하기</button>
+      <button type="button" id="nextBtn" class="primary-btn hidden">다음 스테이지 ▶</button>
+      <button type="button" id="retryBtn" class="secondary-btn">↻ 다시 하기</button>
+      <button type="button" id="menuBtn" class="secondary-btn">🏠 메뉴로</button>
+      <p class="ad-note">광고는 선택 사항입니다. 안 봐도 불이익이 없습니다.</p>
+    </div>
+  </section>
+
+  <!-- 보상형 광고 모의 -->
+  <section id="adOverlay" class="overlay ad-overlay hidden" aria-live="polite">
+    <div class="panel ad-panel">
+      <div class="ad-badge">광고 모의</div>
+      <div class="ad-creative">🪙💣🪙</div>
+      <p class="ad-copy">실제 광고가 아닌 테스트용 가짜 광고입니다.</p>
+      <p id="adCountdown" class="ad-countdown">광고 모의 재생 중…</p>
+      <div class="ad-progress"><div id="adProgressBar"></div></div>
+      <button type="button" id="adCancelBtn" class="secondary-btn">취소 (보상 없음)</button>
+    </div>
+  </section>
+
+  <div id="toast" role="status"></div>
+</main>
+
+<script src="stage.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
