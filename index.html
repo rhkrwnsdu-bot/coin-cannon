@@ -45,8 +45,11 @@
       <p class="howto">
         🎮 조작: 마우스/터치 좌우 드래그로 대포 이동 (자동 발사)<br>
         ⌨️ 키보드: ← → 이동, 스페이스 일시정지<br>
-        게이트는 웨이브당 한 번만 적용됩니다. 좋은 쪽에 맞춰 쏘세요!
+        게이트는 웨이브당 한 번만 적용됩니다. 좋은 쪽에 맞춰 쏘세요!<br>
+        👑 좋은 게이트를 타면 챔피언 게이지가 차고, 100%에서 자이언트 골드 챔피언이 등장합니다.<br>
+        🪙 유닛이 120개를 넘으면 버려지지 않고 강한 유닛으로 합체됩니다.
       </p>
+      <p id="configFooter" class="config-footer"></p>
     </div>
   </section>
 
@@ -61,14 +64,14 @@
       <button type="button" id="nextBtn" class="primary-btn hidden">다음 스테이지 ▶</button>
       <button type="button" id="retryBtn" class="secondary-btn">↻ 다시 하기</button>
       <button type="button" id="menuBtn" class="secondary-btn">🏠 메뉴로</button>
-      <p class="ad-note">광고는 선택 사항입니다. 안 봐도 불이익이 없습니다.</p>
+      <p class="ad-note" id="adNote">광고는 선택 사항입니다. 안 봐도 불이익이 없습니다.</p>
     </div>
   </section>
 
   <!-- 보상형 광고 모의 -->
   <section id="adOverlay" class="overlay ad-overlay hidden" aria-live="polite">
     <div class="panel ad-panel">
-      <div class="ad-badge">광고 모의</div>
+      <div class="ad-badge" id="adBadge">광고 모의</div>
       <div class="ad-creative">🪙💣🪙</div>
       <p class="ad-copy">실제 광고가 아닌 테스트용 가짜 광고입니다.</p>
       <p id="adCountdown" class="ad-countdown">광고 모의 재생 중…</p>
@@ -80,6 +83,9 @@
   <div id="toast" role="status"></div>
 </main>
 
+<!-- config/analytics가 먼저 로드돼야 game/ui가 설정값을 참조할 수 있다 -->
+<script src="config.js"></script>
+<script src="analytics.js"></script>
 <script src="stage.js"></script>
 <script src="audio.js"></script>
 <script src="game.js"></script>
