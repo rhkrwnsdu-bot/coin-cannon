@@ -1,0 +1,108 @@
+name: check (coin-cannon)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: 참조 파일 누락 체크
+        id: refs
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys, urllib.parse
+          root = pathlib.Path('.')
+          skip_dirs = {'.git', '.github', 'node_modules'}
+          missing = []
+          def check(src, ref):
+              ref = ref.strip()
+              if not ref or ref.startswith(('#', 'http://', 'https://', '//', 'data:', 'mailto:', 'tel:', 'javascript:', 'blob:')):
+                  return
+              path = urllib.parse.unquote(ref.split('#')[0].split('?')[0])
+              if not path:
+                  return
+              if path.startswith('/'):
+                  cands = [root / 'public' / path.lstrip('/'), root / path.lstrip('/')]
+              else:
+                  cands = [src.parent / path]
+              if not any(c.exists() for c in cands):
+                  missing.append(f"{src}: {ref}")
+          for f in root.rglob('*'):
+              if any(p in skip_dirs for p in f.parts) or not f.is_file():
+                  continue
+              if f.suffix.lower() == '.html':
+                  text = f.read_text(errors='ignore')
+                  for ref in re.findall(r"(?:src|href)\s*=\s*[\"']([^\"']+)[\"']", text):
+                      check(f, ref)
+              elif f.suffix.lower() == '.css':
+                  text = f.read_text(errors='ignore')
+                  for ref in re.findall(r"url\(\s*[\"']?([^\"')]+)[\"']?\s*\)", text):
+                      check(f, ref)
+          if missing:
+              print('누락된 참조 파일:')
+              print('\n'.join(sorted(set(missing))))
+              sys.exit(1)
+          print('참조 파일 누락 없음')
+          PY
+
+      - name: 시크릿 스캔
+        id: secrets
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path('.')
+          skip_dirs = {'.git', 'node_modules'}
+          skip_files = {'.github/workflows/check.yml'}
+          binary = {'.png','.jpg','.jpeg','.gif','.webp','.ico','.mp3','.mp4','.woff','.woff2','.zip','.pdf'}
+          patterns = [
+              ('private-key', re.compile(r'-----BEGIN (?:RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----')),
+              ('github-token', re.compile(r'\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b')),
+              ('aws-key', re.compile(r'\bAKIA[0-9A-Z]{16}\b')),
+              ('google-api-key', re.compile(r'\bAIza[0-9A-Za-z\-_]{30,}\b')),
+              ('slack-token', re.compile(r'\bxox[baprs]-[A-Za-z0-9-]{10,}\b')),
+              ('openai-style-key', re.compile(r'\bsk-[A-Za-z0-9\-_]{20,}\b')),
+              ('assigned-secret', re.compile(r"(?i)\b(?:api[_-]?key|secret|password|passwd|access[_-]?token|auth[_-]?token)\b\s*[:=]\s*[\"']([^\"']{8,})[\"']")),
+          ]
+          allow = re.compile(r'(?i)placeholder|your[_-]|example|xxxx|test|dummy|changeme|ca-app-pub-3940256099942544')
+          hits = []
+          for f in root.rglob('*'):
+              if any(p in skip_dirs for p in f.parts) or not f.is_file():
+                  continue
+              if f.as_posix() in skip_files or f.suffix.lower() in binary:
+                  continue
+              try:
+                  lines = f.read_text(errors='strict').splitlines()
+              except (UnicodeDecodeError, OSError):
+                  continue
+              for i, line in enumerate(lines, 1):
+                  for name, pat in patterns:
+                      m = pat.search(line)
+                      if m and not allow.search(line):
+                          hits.append(f"{f}:{i} [{name}]")
+          if hits:
+              print('시크릿 의심 항목 (값은 표시하지 않음):')
+              print('\n'.join(hits))
+              sys.exit(1)
+          print('시크릿 의심 항목 없음')
+          PY
+
+      - name: 체크 결과 확정
+        if: steps.refs.outcome == 'failure' || steps.secrets.outcome == 'failure'
+        run: exit 1
