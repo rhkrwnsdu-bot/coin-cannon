@@ -164,7 +164,7 @@
   function renderSelectedStageInfo() {
     var stage = S.getStage(selectedStageId);
     $('stageSubtitle').textContent = stage.subtitle;
-    $('startBtn').textContent = '▶ 스테이지 ' + stage.id + ' 시작';
+    $('startBtn').textContent = '▶ PLAY · 스테이지 ' + stage.id;
   }
 
   function renderUpgrades() {

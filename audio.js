@@ -63,15 +63,36 @@
       }
     },
     isMuted: function () { return muted; },
+    /* 햅틱: 지원 기기에서만, 실패해도 게임은 계속된다 */
+    vibrate: function (pattern) {
+      if (muted) return;
+      try {
+        if (global.navigator && typeof global.navigator.vibrate === 'function') {
+          global.navigator.vibrate(pattern);
+        }
+      } catch (e) { /* 햅틱 미지원 환경 무시 */ }
+    },
     click: function () { tone(660, 0.07, 'triangle', 0.18); },
     shoot: function () {
       if (throttled('shoot', 90)) return;
       tone(320, 0.1, 'square', 0.05, 0, 620);
     },
-    gateGood: function () {
+    /* 좋은 게이트: 배율이 클수록 길게 올라가는 아르페지오 */
+    gateGood: function (level) {
       if (throttled('gateGood', 80)) return;
-      tone(784, 0.09, 'triangle', 0.16);
-      tone(1175, 0.12, 'triangle', 0.16, 0.06);
+      var notes = [659, 784, 988, 1175, 1319, 1568, 1760];
+      var count = Math.max(2, Math.min(notes.length, 1 + (level || 1)));
+      for (var i = 0; i < count; i++) {
+        tone(notes[i], 0.13, 'triangle', 0.17, i * 0.055);
+      }
+    },
+    pop: function () {
+      if (throttled('pop', 70)) return;
+      tone(520, 0.08, 'sine', 0.16, 0, 1040);
+    },
+    boom: function () {
+      tone(140, 0.4, 'sawtooth', 0.2, 0, 45);
+      tone(70, 0.5, 'sine', 0.24, 0, 34);
     },
     gateBad: function () {
       if (throttled('gateBad', 80)) return;
@@ -104,9 +125,10 @@
       tone(1568, 0.34, 'sine', 0.18, 0.42);
     },
     win: function () {
-      [523, 659, 784, 1047].forEach(function (freq, i) {
-        tone(freq, 0.22, 'triangle', 0.2, i * 0.12);
+      [523, 659, 784, 1047, 1319, 1568].forEach(function (freq, i) {
+        tone(freq, 0.26, 'triangle', 0.2, i * 0.11);
       });
+      tone(2093, 0.4, 'sine', 0.16, 0.7);
     },
     lose: function () {
       [392, 330, 262].forEach(function (freq, i) {

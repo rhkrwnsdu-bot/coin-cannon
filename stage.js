@@ -45,7 +45,9 @@
     {
       id: 1,
       name: '첫 출격',
-      subtitle: '튜토리얼 — 좋은 게이트 쪽으로 대포를 옮겨 보세요',
+      subtitle: '튜토리얼 — 좋은 게이트 쪽으로 대포를 옮겨 보세요. 중간에 증원 웨이브가 옵니다',
+      gimmick: 'reinforcement',
+      reinforcement: { atSec: 16, count: 8 },
       baseHp: 170,
       timeLimitSec: 40,
       rewardCoins: 120,
@@ -58,7 +60,9 @@
     {
       id: 2,
       name: '흔들리는 관문',
-      subtitle: '게이트 경계가 움직입니다. 발사 위치를 계속 맞춰 주세요',
+      subtitle: '게이트 경계가 움직이고 차단벽이 길을 막습니다. 벽부터 부수세요',
+      gimmick: 'wall',
+      wall: { y: 362, hp: 240 },
       baseHp: 850,
       timeLimitSec: 45,
       rewardCoins: 200,
@@ -72,15 +76,16 @@
     {
       id: 3,
       name: '코인 요새',
-      subtitle: '업그레이드 없이는 빠듯합니다. 최적 게이트를 골라도 화력이 모자랍니다',
-      baseHp: 1450,
+      subtitle: '×5 고배율 게이트가 등장합니다. 업그레이드 없이는 빠듯합니다',
+      gimmick: 'highMultiplier',
+      baseHp: 2350,
       timeLimitSec: 42,
-      rewardCoins: 320,
+      rewardCoins: 380,
       baseColor: '#ff5c7a',
       rows: [
         { y: 620, left: gate('mul', 2), right: gate('add', -3), dividerAmp: 55, dividerSpeed: 0.9, phase: 0.2 },
         { y: 500, left: gate('add', 4), right: gate('mul', 3), dividerAmp: 65, dividerSpeed: 1.0, phase: 1.7 },
-        { y: 380, left: gate('mul', 3), right: gate('add', 6), dividerAmp: 55, dividerSpeed: 1.1, phase: 3.3 },
+        { y: 380, left: gate('mul', 5), right: gate('add', 6), dividerAmp: 55, dividerSpeed: 1.1, phase: 3.3 },
         { y: 260, left: gate('add', 6), right: gate('add', -3), dividerAmp: 70, dividerSpeed: 1.2, phase: 5.1 }
       ]
     }
@@ -171,6 +176,14 @@
 
   function sanitizeLevels(levels) {
     var out = {};
+    STAGES.forEach(function (stage) {
+      if (stage.wall && !(stage.wall.hp > 0 && stage.wall.y > 200 && stage.wall.y < 700)) {
+        problems.push('스테이지 ' + stage.id + ' 차단벽 설정 오류');
+      }
+      if (stage.reinforcement && !(stage.reinforcement.atSec > 0 && stage.reinforcement.count > 0)) {
+        problems.push('스테이지 ' + stage.id + ' 증원 설정 오류');
+      }
+    });
     UPGRADE_IDS.forEach(function (id) {
       var raw = levels && typeof levels[id] === 'number' ? Math.floor(levels[id]) : 0;
       out[id] = clamp(raw, 0, UPGRADES[id].maxLevel);
@@ -341,6 +354,14 @@
           problems.push('스테이지 ' + stage.id + ' 행 ' + idx + ' 경계 흔들림이 너무 큼');
         }
       });
+    });
+    STAGES.forEach(function (stage) {
+      if (stage.wall && !(stage.wall.hp > 0 && stage.wall.y > 200 && stage.wall.y < 700)) {
+        problems.push('스테이지 ' + stage.id + ' 차단벽 설정 오류');
+      }
+      if (stage.reinforcement && !(stage.reinforcement.atSec > 0 && stage.reinforcement.count > 0)) {
+        problems.push('스테이지 ' + stage.id + ' 증원 설정 오류');
+      }
     });
     UPGRADE_IDS.forEach(function (id) {
       var def = UPGRADES[id];

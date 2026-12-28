@@ -25,10 +25,11 @@
   <!-- 메인 메뉴 -->
   <section id="menuOverlay" class="overlay">
     <div class="panel menu-panel">
-      <h1 class="game-title">🪙 코인 캐논 💣</h1>
-      <p class="game-subtitle">코인 유닛을 쏘아 <b>×2 · ×3 · +4 · +6</b> 게이트로 불리고,<br>
+      <h1 class="game-title">🪙 코인 캐논 ₿</h1>
+      <p class="game-subtitle">코인 유닛을 쏘아 <b>×2 · ×3 · ×5 · +4 · +6</b> 게이트로 불리고,<br>
       <b class="bad">-3</b> 게이트는 피해서 상단 적 기지를 부숴라!</p>
 
+      <button type="button" id="startBtn" class="primary-btn play-btn">▶ PLAY</button>
       <div class="menu-coins-row">
         <span>보유 코인</span>
         <strong id="menuCoins">🪙 0</strong>
@@ -37,7 +38,6 @@
       <h2 class="section-title">스테이지 선택</h2>
       <div id="stageButtons"></div>
       <p id="stageSubtitle" class="stage-subtitle"></p>
-      <button type="button" id="startBtn" class="primary-btn">▶ 스테이지 1 시작</button>
 
       <h2 class="section-title">업그레이드</h2>
       <div id="upgradeList"></div>
@@ -47,6 +47,7 @@
         ⌨️ 키보드: ← → 이동, 스페이스 일시정지<br>
         게이트는 웨이브당 한 번만 적용됩니다. 좋은 쪽에 맞춰 쏘세요!<br>
         👑 좋은 게이트를 타면 챔피언 게이지가 차고, 100%에서 자이언트 골드 챔피언이 등장합니다.<br>
+        🚀 스테이지마다 증원 웨이브·차단벽·×5 고배율 기믹이 다릅니다.<br>
         🪙 유닛이 120개를 넘으면 버려지지 않고 강한 유닛으로 합체됩니다.
       </p>
       <p id="configFooter" class="config-footer"></p>

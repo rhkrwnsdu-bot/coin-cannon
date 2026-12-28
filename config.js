@@ -18,7 +18,7 @@
 (function (global) {
   var config = {
     /* 앱 버전. 메뉴 하단에 표시된다. */
-    version: '1.1.0',
+    version: '1.2.0',
 
     admob: {
       /* 'test' | 'live' — 출시 빌드에서만 'live'로 바꾼다. */

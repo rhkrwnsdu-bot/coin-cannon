@@ -395,3 +395,68 @@ body {
   line-height: 1.5;
 }
 .config-footer a { color: #9775fa; font-weight: 700; }
+
+/* ---------- v1.2 광고게임 퀄리티: 라이브 데모 + 큰 PLAY ---------- */
+#menuOverlay {
+  align-items: flex-end;
+  padding: 10px;
+  background: linear-gradient(180deg, rgba(67,48,79,0) 0%, rgba(67,48,79,0.08) 34%, rgba(67,48,79,0.42) 100%);
+  backdrop-filter: none;
+}
+.menu-panel {
+  max-height: 84dvh;
+  background: linear-gradient(180deg, rgba(255,253,245,0.97), rgba(255,243,214,0.97));
+  border: 3.5px solid #ffb703;
+  box-shadow: 0 16px 40px rgba(67,48,79,0.45), inset 0 2px 0 #fff;
+}
+.game-title {
+  font-size: 38px;
+  background: linear-gradient(180deg, #ff922b, #f76707 55%, #d9480f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #f76707;
+  text-shadow: none;
+  filter: drop-shadow(0 3px 0 rgba(255,217,77,0.9));
+}
+.play-btn {
+  margin-top: 14px;
+  padding: 19px 16px;
+  font-size: 26px;
+  letter-spacing: 1px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #69db7c, #37b24d 55%, #2b8a3e);
+  box-shadow: 0 7px 0 #1e6b2e, 0 12px 24px rgba(43,138,62,0.45), inset 0 2px 0 rgba(255,255,255,0.55);
+  animation: playPulse 1.15s ease-in-out infinite;
+}
+@keyframes playPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+.play-btn:active { animation: none; transform: translateY(4px) scale(0.99); box-shadow: 0 2px 0 #1e6b2e; }
+.hud-chip {
+  border: 2px solid rgba(255,183,3,0.55);
+  box-shadow: 0 3px 0 rgba(67,48,79,0.22), inset 0 1px 0 #fff;
+}
+.stage-btn.selected {
+  border-color: #ff922b;
+  background: linear-gradient(180deg, #fff4e0, #ffe8cc);
+  box-shadow: 0 4px 0 #ffa94d;
+}
+.result-panel {
+  border-color: #ffb703;
+  box-shadow: 0 16px 40px rgba(67,48,79,0.45), inset 0 2px 0 #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-btn { animation: none; }
+}
+/* 메뉴 패널 압축: 상단 라이브 데모가 보이게 */
+.menu-panel { max-height: 70dvh; padding: 14px 16px; }
+.menu-panel .game-title { font-size: 32px; }
+.menu-panel .game-subtitle { margin-top: 5px; font-size: 13px; line-height: 1.45; }
+.menu-panel .play-btn { margin-top: 10px; padding: 16px; font-size: 24px; }
+.menu-panel .menu-coins-row { margin-top: 10px; padding: 7px 12px; }
+.menu-panel .section-title { margin: 12px 0 8px; font-size: 15px; }
+.menu-panel .stage-btn { padding: 9px 4px 8px; }
+.menu-panel .stage-num { font-size: 21px; }
+.menu-panel .upgrade-row { padding: 8px 10px; margin-bottom: 6px; }
