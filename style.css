@@ -460,3 +460,9 @@ body {
 .menu-panel .stage-btn { padding: 9px 4px 8px; }
 .menu-panel .stage-num { font-size: 21px; }
 .menu-panel .upgrade-row { padding: 8px 10px; margin-bottom: 6px; }
+
+/* #377 전 탭 스크롤바 숨김 (스크롤 유지) */
+*{scrollbar-width:none!important;-ms-overflow-style:none!important}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html,body{scrollbar-width:none!important;-ms-overflow-style:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
